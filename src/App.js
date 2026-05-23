@@ -89,7 +89,47 @@ function App() {
         />
         <button type="submit" style={{ padding: '8px 16px', cursor: 'pointer' }}>Добавить</button>
       </form>
-</div>
+
+      {/* ФИльтрация */}
+      <div style={{ marginBottom: '20px', padding: '15px', backgroundColor: '#f5f5f5', borderRadius: '8px' }}>
+        <label htmlFor="filter" style={{ marginRight: '10px', fontWeight: 'bold' }}>Фильтр:</label>
+        <select id="filter" value={filter} onChange={(e) => setFilter(e.target.value)} style={{ padding: '4px 8px' }}>
+          <option value="all">Все задания</option>
+          <option value="week">На текущей неделе</option>
+          <option value="overdue">Просроченные</option>
+        </select>
+      </div>
+
+      {/* Список*/}
+      <ul style={{ listStyle: 'none', padding: 0 }}>
+        {filteredTasks.length === 0 ? (
+          <li style={{ textAlign: 'center', color: '#888' }}>Нет заданий для отображения</li>
+        ) : (
+          filteredTasks.map(task => {
+            const overdue = isOverdue(task.deadline);
+            return (
+              <li key={task.id} style={{ 
+                display: 'flex', 
+                justifyContent: 'space-between', 
+                padding: '12px', 
+                marginBottom: '8px',
+                border: '1px solid #ddd',
+                borderRadius: '4px',
+
+                backgroundColor: overdue ? '#ffe6e6' : '#fff',
+                borderColor: overdue ? '#ffb3b3' : '#ddd'
+              }}>
+                <span style={{ fontWeight: '500' }}>{task.name}</span>
+                <span style={{ color: overdue ? '#d32f2f' : '#333' }}>
+                  {new Date(task.deadline).toLocaleDateString('ru-RU')}
+                  {overdue && ' (Просрочено)'}
+                </span>
+              </li>
+            );
+          })
+        )}
+      </ul>
+    </div>
   );
 }
 
