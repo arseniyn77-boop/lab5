@@ -28,5 +28,29 @@ const isThisWeek = (dateString) => {
   return date >= startOfWeek && date <= endOfWeek;
 };
 
+function App() {
+  const [tasks, setTasks] = useState([]);
+  const [name, setName] = useState('');
+  const [deadline, setDeadline] = useState('');
+  const [filter, setFilter] = useState('all'); 
+
+
+  const handleAddTask = (e) => {
+    e.preventDefault();
+    if (!name.trim() || !deadline) return;
+
+    const newTask = {
+      id: Date.now(),
+      name: name.trim(),
+      deadline: deadline,
+    };
+
+    setTasks([...tasks, newTask]);
+    setName('');
+    setDeadline('');
+  };
+
+  
+}
 
 export default App;
