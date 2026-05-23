@@ -65,6 +65,32 @@ function App() {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
   });
 
+  return (
+    <div style={{ maxWidth: '600px', margin: '40px auto', padding: '20px', fontFamily: 'system-ui, sans-serif' }}>
+      <h2>Отслеживание дедлайнов</h2>
+      <p style={{ color: '#555', fontWeight: 'bold' }}>Сегодня: {currentDate}</p>
+
+      {/* Форма*/}
+      <form onSubmit={handleAddTask} style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+        <input 
+          type="text" 
+          value={name} 
+          onChange={(e) => setName(e.target.value)} 
+          placeholder="Название задания" 
+          required 
+          style={{ flexGrow: 1, padding: '8px' }}
+        />
+        <input 
+          type="date" 
+          value={deadline} 
+          onChange={(e) => setDeadline(e.target.value)} 
+          required 
+          style={{ padding: '8px' }}
+        />
+        <button type="submit" style={{ padding: '8px 16px', cursor: 'pointer' }}>Добавить</button>
+      </form>
+</div>
+  );
 }
 
 export default App;
