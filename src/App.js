@@ -50,7 +50,21 @@ function App() {
     setDeadline('');
   };
 
-  
+  // Фильтрация
+  let filteredTasks = tasks;
+  if (filter === 'week') {
+    filteredTasks = tasks.filter(task => isThisWeek(task.deadline));
+  } else if (filter === 'overdue') {
+    filteredTasks = tasks.filter(task => isOverdue(task.deadline));
+  }
+
+  // Сортировка по дате 
+  filteredTasks.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+  const currentDate = new Date().toLocaleDateString('ru-RU', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+
 }
 
 export default App;
