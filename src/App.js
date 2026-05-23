@@ -7,7 +7,7 @@ const STATUSES = {
 };
 
 function App() {
-  // 1. Инициализация состояния
+  // 1. Инициализация состояния с загрузкой из localStorage
   const [experiments, setExperiments] = useState(() => {
     const saved = localStorage.getItem('experiments');
     return saved ? JSON.parse(saved) : [];
@@ -17,7 +17,7 @@ function App() {
   const [status, setStatus] = useState(STATUSES.PLAN);
   const [filter, setFilter] = useState('Все');
 
-  // 2. Сохранение данных в localStorage
+  // 2. Сохранение данных в localStorage при любом изменении списка
   useEffect(() => {
     localStorage.setItem('experiments', JSON.stringify(experiments));
   }, [experiments]);
@@ -28,13 +28,13 @@ function App() {
     if (!name.trim()) return;
     
     const newExperiment = {
-      id: Date.now(), 
+      id: Date.now(), // простая генерация уникального ID
       name: name.trim(),
       status: status
     };
     
     setExperiments([...experiments, newExperiment]);
-    setName(''); 
+    setName(''); // очистка формы
     setStatus(STATUSES.PLAN);
   };
 
